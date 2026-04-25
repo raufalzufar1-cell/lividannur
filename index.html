@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ausbildung & Deutsch Quest! 🎮🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #fff5f8;
+            color: #5d4037;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 0 #ffccd5, 0 15px 20px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            width: 100%;
+            border: 4px solid #ffb3c1;
+        }
+
+        h1,
+        h3,
+        h4 {
+            text-align: center;
+            color: #ff477e;
+            text-shadow: 2px 2px 0 #ffe3e8;
+        }
+
+        .progress-section {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 2px dashed #ff85a2;
+        }
+
+        .xp-label {
+            font-weight: 600;
+            color: #ff477e;
+            margin-bottom: 5px;
+            display: block;
+            text-align: center;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 25px;
+            background: #ffd6e0;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #ffb3c1;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff758f, #ffb3c1);
+            transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .quest-card {
+            background: #fff9fa;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid #ffccd5;
+        }
+
+        .quest-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .quest-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #ffe3e8;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quest-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255, 182, 193, 0.3);
+            border-color: #ffb3c1;
+        }
+
+        .quest-item.completed {
+            background: #e8fff3 !important;
+            border-color: #b7e4c7;
+            text-decoration: line-through;
+            color: #8c8c8c;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffb3c1;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .completed .checkbox {
+            background: #52b788;
+            border-color: #52b788;
+        }
+
+        .completed .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .sub-quest {
+            margin-left: 35px;
+            font-size: 0.9em;
+            color: #7a5c5c;
+        }
+
+        .table-section {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        th {
+            background: #ff758f;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        tr.level-row {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        tr.level-row:hover td {
+            transform: scale(1.01);
+        }
+
+        td {
+            background: white;
+            padding: 15px;
+            border: 2px solid #ffe3e8;
+            text-align: center;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        td:first-child {
+            font-weight: 600;
+        }
+
+        .row-agustus {
+            background: #ffe5ec !important;
+        }
+
+        .row-september {
+            background: #f3e5f5 !important;
+        }
+
+        .row-oktober {
+            background: #fff0db !important;
+        }
+
+        .row-november {
+            background: #e3f2fd !important;
+        }
+
+        .row-desember {
+            background: #fbfbbe !important;
+        }
+
+        tr.mastered td {
+            background: #e8fff3 !important;
+            border-color: #52b788 !important;
+            position: relative;
+        }
+
+        .star-badge {
+            display: none;
+            color: #ffb703;
+            font-size: 1.2em;
+        }
+
+        tr.mastered .star-badge {
+            display: inline;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: fall 1s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+        <h1>🎮 Ausbildung & Deutsch Quest! 🌸</h1>
+        <p style="text-align: center; color: #ff758f;">Selesaikan quest dan naikkan level belajarmu bareng Livi dan Nur Syifa!</p>
+
+        <div class="progress-section">
+            <span class="xp-label">Level Progress: <span id="xp-text">0</span> / 11 Quest Berhasil! ✨</span>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="quest-card">
+            <h3>📝 Main Quest: Persiapan Pemberkasan Ausbildung 2027</h3>
+
+            <div class="quest-list">
+                <div class="quest-item" onclick="toggleQuest(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>1. Penguasaan Bahasa Jerman</strong>
+                        <div class="sub-quest">✦ minimal B1 disarankan B2</div>
+                    </div>
+                </div>
+
+                <div class="quest-item" onclick="toggleQuest(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>2. Pengurusan dokumen</strong>
+                        <div class="sub-quest">✦ CV/Lebenslauf</div>
+                        <div class="sub-quest">✦ Surat motivasi Berbahasa Jerman</div>
+                    </div>
+                </div>
+
+                <div class="quest-item" onclick="toggleQuest(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>3. Mencari tempat atau perusahaan untuk Ausbildung</strong>
+                    </div>
+                </div>
+            </div>
+
+            <h4>🔍 Proses ini mencakup:</h4>
+            <div class="quest-list">
+                <div class="quest-item" onclick="toggleQuest(this)">
+                    <div class="checkbox"></div>
+                    <div>✦ Wawancara online dengan perusahaan</div>
+                </div>
+                <div class="quest-item" onclick="toggleQuest(this)">
+                    <div class="checkbox"></div>
+                    <div>✦ Pengurusan visa Ausbildung</div>
+                </div>
+                <div class="quest-item" onclick="toggleQuest(this)">
+                    <div class="checkbox"></div>
+                    <div>✦ Persiapan mental dan finansial</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quest-card">
+            <h3>🗺️ Adventure Map: Jadwal Belajar Bahasa Jerman</h3>
+            <p style="text-align: center; font-size: 0.9em; color: #ff758f;">Klik pada baris bulan jika kamu sudah menyelesaikan misi belajarnya! 🌟</p>
+
+            <div class="table-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BULAN</th>
+                            <th>FOKUS UTAMA</th>
+                            <th>MATERI INTI</th>
+                            <th>TARGET CAPAIAN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="level-row row-agustus" onclick="toggleLevel(this)">
+                            <td>Agustus <span class="star-badge">⭐</span></td>
+                            <td>Fondasi & Perkenalan</td>
+                            <td>Alfabet, Angka, Personalpronomen, Konjugasi Kata Kerja Dasar(Sein,Haben,Kommen), Dan Struktur Kalimat Dasar (SVO)</td>
+                            <td>Bisa memperkenalkan diri dan menyusun kalimat sederhana sehari-hari</td>
+                        </tr>
+
+                        <tr class="level-row row-september" onclick="toggleLevel(this)">
+                            <td>September <span class="star-badge">⭐</span></td>
+                            <td>Kehidupan sehari hari</td>
+                            <td>Kosakata benda (Nomen & Artikel), kasus nominativ & akkusativ, serta kata kerja yang sering digunakan</td>
+                            <td>Memahami perbedaan subjek dan objek serta bisa berbelanja atau memesan makanan</td>
+                        </tr>
+
+                        <tr class="level-row row-oktober" onclick="toggleLevel(this)">
+                            <td>Oktober <span class="star-badge">⭐</span></td>
+                            <td>Waktu & Rutinitas</td>
+                            <td>Jam, Hari, Bulan, Preposisi waktu, dan Trennbare Verben (kata kerja yang dipisah)</td>
+                            <td>Bisa menceritakan rutinitas harian dalam bahasa Jerman</td>
+                        </tr>
+
+                        <tr class="level-row row-november" onclick="toggleLevel(this)">
+                            <td>November <span class="star-badge">⭐</span></td>
+                            <td>Masa lalu & Modaritas</td>
+                            <td>Perfekt (Lampau), Modalverben (können, müssen, wollen), dan kasus dativ</td>
+                            <td>Bisa menceritakan pengalaman masa lalu dan mengekspresikan keinginan atau kemampuan</td>
+                        </tr>
+
+                        <tr class="level-row row-desember" onclick="toggleLevel(this)">
+                            <td>Desember <span class="star-badge">⭐</span></td>
+                            <td>Riview & Ekspansi</td>
+                            <td>Pengulangan materi (A1 sampai A2), Latihan mendengar (Hören), dan Menulis surat atau email pendek</td>
+                            <td>Siap untuk ujian level dasar atau percakapan transaksional yang lebih lancar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            alert("Selamat Datang! File game berhasil dibuka. Yuk klik tugas-tugasnya biar XP kamu naik! 🎮✨");
+        };
+
+        let completedCount = 0;
+        const totalQuests = 11;
+
+        function updateProgress() {
+            const xpText = document.getElementById('xp-text');
+            const progressBar = document.getElementById('progress-bar');
+
+            xpText.innerText = completedCount;
+            const percentage = (completedCount / totalQuests) * 100;
+            progressBar.style.width = percentage + '%';
+
+            if (completedCount === totalQuests) {
+                setTimeout(() => {
+                    alert("🎉 YAY! Selamat Livi dan Syifa! Semua misi selesai! Kalian siap berangkat ke Jerman! 🇩🇪🌸");
+                }, 300);
+            }
+        }
+
+        function toggleQuest(element) {
+            if (!element.classList.contains('completed')) {
+                element.classList.add('completed');
+                completedCount++;
+                createConfetti(element);
+            } else {
+                element.classList.remove('completed');
+                completedCount--;
+            }
+            updateProgress();
+        }
+
+        function toggleLevel(element) {
+            if (!element.classList.contains('mastered')) {
+                element.classList.add('mastered');
+                completedCount++;
+                createConfetti(element);
+            } else {
+                element.classList.remove('mastered');
+                completedCount--;
+            }
+            updateProgress();
+        }
+
+        function createConfetti(element) {
+            const rect = element.getBoundingClientRect();
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = (rect.left + rect.width / 2) + 'px';
+                confetti.style.top = (rect.top + window.scrollY + rect.height / 2) + 'px';
+
+                const colors = ['#ff758f', '#ffb3c1', '#ffd6e0', '#52b788', '#ffb703'];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.transform = `translate(${(Math.random() - 0.5) * 150}px, ${(Math.random() - 0.5) * 150}px)`;
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1000);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
